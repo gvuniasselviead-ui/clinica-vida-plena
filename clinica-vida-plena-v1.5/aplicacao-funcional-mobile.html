@@ -1,0 +1,1336 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplicação Funcional Mobile — Clínica Popular Vida Plena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="824a20acbbb007b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'border-subtle': '#E2E8F0',
+        'border-control': '#94A3B8',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'primary-soft': '#DCFCE7',
+        'on-primary-soft': '#15803D',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'status-livre-bg': '#ECFDF5',
+        'status-livre-fg': '#047857',
+        'status-agendado-bg': '#EFF6FF',
+        'status-agendado-fg': '#1D4ED8',
+        'status-confirmado-bg': '#DCFCE7',
+        'status-confirmado-fg': '#15803D',
+        'status-atendimento-bg': '#F0F9FF',
+        'status-atendimento-fg': '#0369A1',
+        'status-concluido-bg': '#F1F5F9',
+        'status-concluido-fg': '#334155',
+        'status-cancelado-bg': '#FEF2F2',
+        'status-cancelado-fg': '#B91C1C',
+        'status-faltou-bg': '#FFF7ED',
+        'status-faltou-fg': '#C2410C',
+        'status-bloqueado-bg': '#F3F4F6',
+        'status-bloqueado-fg': '#4B5563',
+        'net-online-bg': '#DCFCE7',
+        'net-online-fg': '#15803D',
+        'net-instavel-bg': '#FEF3C7',
+        'net-instavel-fg': '#B45309',
+        'net-offline-bg': '#FEE2E2',
+        'net-offline-fg': '#B91C1C',
+      },
+      borderRadius: {
+        'control': '6px',
+        'card': '10px',
+        'modal': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+        'helper': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'section-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'card-title': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'badge': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'helper': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalDialogEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .anim-view { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-fade { animation: fadeSlideUp 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-backdrop { animation: modalBackdropIn 160ms ease-out both; }
+    .anim-modal { animation: modalDialogEnter 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-drawer { animation: slideInLeft 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .dragging-scroll, .dragging-scroll * { user-select: none !important; cursor: grabbing !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-view, .anim-fade, .anim-backdrop, .anim-modal, .anim-drawer { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+  <!-- ==================== VIEW: LOGIN (MOBILE) ==================== -->
+  <div id="view-login" class="min-h-screen flex flex-col items-center justify-center p-gutter-lg anim-view">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-card p-gutter-lg flex flex-col gap-gutter-lg">
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-card bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_hospital</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-title text-section-title text-text-primary">Clínica Popular Vida Plena</h1>
+          <p class="font-body text-helper text-text-secondary">Acesso operacional multiunidade</p>
+        </div>
+      </header>
+
+      <div id="login-error-alert" role="alert" class="hidden flex items-start gap-gutter-sm p-gutter-md rounded-control bg-status-cancelado-bg border border-status-cancelado-fg text-status-cancelado-fg anim-view">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span class="font-body text-helper">Credenciais inválidas. Verifique e tente novamente.</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();handleLoginSubmit(event);}">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label text-text-primary">Login ou e-mail</span>
+          <input id="login-user" type="text" value="admin" placeholder="admin, dr.ricardoalmeida ou maryatend" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-text-primary placeholder:text-text-muted border border-border-control rounded-control text-body focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-password" class="font-label text-label text-text-primary">Senha</label>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" value="GV.uniasselvi+" placeholder="Digite sua senha" class="w-full min-h-[44px] pl-gutter-md pr-20 py-gutter-sm bg-surface text-text-primary placeholder:text-text-muted border border-border-control rounded-control text-body focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" id="toggle-password-btn" onclick="toggleLoginPassword()" class="absolute right-2 px-gutter-sm py-1 rounded-control text-label font-label text-secondary hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Mostrar</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label text-text-primary">Perfil</span>
+            <select id="login-role" onchange="fillLoginByRole(this.value)" class="w-full min-h-[44px] px-gutter-sm bg-surface text-text-primary border border-border-control rounded-control text-label focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Administrador" selected>Administrador</option>
+              <option value="Atendente">Atendente</option>
+              <option value="Profissional">Profissional</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label text-text-primary">Unidade</span>
+            <select id="login-unit" class="w-full min-h-[44px] px-gutter-sm bg-surface text-text-primary border border-border-control rounded-control text-label focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Unidade Norte" selected>Unidade Norte</option>
+              <option value="Todas as unidades">Todas</option>
+              <option value="Unidade Centro">Unidade Centro</option>
+              <option value="Unidade Sul">Unidade Sul</option>
+              <option value="Unidade Leste">Unidade Leste</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="button" onclick="handleLoginSubmit(event)" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary hover:bg-primary-hover rounded-control font-body text-body-medium transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Entrar
+        </button>
+      </div>
+
+      <footer class="pt-gutter-sm border-t border-border-subtle flex items-center justify-center">
+        <span class="font-helper text-helper text-text-muted">4 unidades conectadas</span>
+      </footer>
+    </div>
+
+    <div class="mt-gutter-lg flex flex-col items-center text-center gap-0.5">
+      <p class="font-body text-label text-text-secondary tracking-wide">UNIASSELVI</p>
+      <p class="font-body text-helper text-text-muted">Projeto: Implementação de Uma Aplicação</p>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW: AUTHENTICATED MOBILE APP ==================== -->
+  <div id="view-app" class="hidden min-h-screen flex flex-col pb-[76px]">
+    <!-- Sticky Mobile Top Bar -->
+    <header class="sticky top-0 z-30 h-[56px] bg-surface border-b border-border-subtle px-gutter-md flex items-center justify-between gap-gutter-xs">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button type="button" onclick="toggleMobileDrawer(true)" aria-label="Abrir menu" class="w-9 h-9 rounded-control text-text-secondary hover:bg-surface-subtle flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="w-7 h-7 rounded-control bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_hospital</span>
+        </div>
+        <span class="font-title text-card-title text-text-primary truncate">Vida Plena</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <label for="header-unit-select" class="sr-only">Unidade</label>
+        <select id="header-unit-select" onchange="setActiveUnit(this.value)" class="min-h-8 pl-2 pr-6 py-0.5 bg-surface-subtle text-text-primary border border-border-subtle rounded-pill text-badge font-badge focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="Todas as unidades">Todas</option>
+          <option value="Unidade Centro">U1 Centro</option>
+          <option value="Unidade Norte" selected>U2 Norte</option>
+          <option value="Unidade Sul">U3 Sul</option>
+          <option value="Unidade Leste">U4 Leste</option>
+        </select>
+
+        <button type="button" id="net-status-pill" onclick="cycleNetworkMode()" class="inline-flex items-center gap-1 px-2 py-1 rounded-pill bg-net-instavel-bg text-net-instavel-fg text-badge font-badge tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sync_problem</span>
+          <span>2 pend.</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md min-w-0">
+      <!-- Non-blocking Network Banner -->
+      <div id="network-banner" role="status" class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-card bg-net-instavel-bg border border-net-instavel-fg text-net-instavel-fg anim-view">
+        <div class="flex items-start gap-gutter-xs min-w-0">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <p id="network-banner-text" class="font-helper text-helper">
+            <strong>Conexão instável na Unidade Norte.</strong> <span class="tabular-nums">2</span> alterações pendentes.
+          </p>
+        </div>
+        <button type="button" onclick="syncPendingItems()" class="shrink-0 px-gutter-sm py-1.5 rounded-control bg-surface text-net-instavel-fg border border-net-instavel-fg text-badge font-badge">Sincronizar</button>
+      </div>
+
+      <!-- ==================== SECTION: AGENDA ==================== -->
+      <section id="sec-agenda" class="app-section flex flex-col gap-gutter-md anim-view">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-title text-section-title text-text-primary">Agenda de hoje</h1>
+            <span class="font-helper text-helper text-text-secondary tabular-nums">Terça, 08/12/2026</span>
+          </div>
+          <button type="button" onclick="openBookingModal()" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md py-1.5 bg-primary-soft text-on-primary-soft border border-primary/25 hover:bg-status-confirmado-bg rounded-control font-label text-label shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Novo Agendamento</span>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-3 bg-surface border border-border-subtle rounded-control p-1 gap-1" role="tablist">
+          <button type="button" id="agenda-tab-grade" onclick="switchAgendaTab(&#39;grade&#39;)" class="min-h-[36px] rounded-control bg-primary-soft text-on-primary-soft font-label text-label">Grade</button>
+          <button type="button" id="agenda-tab-fila" onclick="switchAgendaTab(&#39;fila&#39;)" class="min-h-[36px] rounded-control text-text-secondary font-label text-label">Fila do Dia</button>
+          <button type="button" id="agenda-tab-painel" onclick="switchAgendaTab(&#39;painel&#39;)" class="min-h-[36px] rounded-control text-text-secondary font-label text-label">Painel</button>
+        </div>
+
+        <!-- Search + Filters Toggle -->
+        <div class="flex items-center gap-gutter-xs">
+          <div class="relative flex-1">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input id="filter-search" type="search" oninput="renderAgenda()" placeholder="Buscar paciente..." class="w-full min-h-10 pl-9 pr-gutter-md bg-surface border border-border-control rounded-control text-body text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" onclick="toggleAgendaFilters()" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control font-label text-label text-text-primary flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Filtros</span>
+          </button>
+        </div>
+
+        <div id="mobile-agenda-filters" class="hidden bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label text-text-secondary">Profissional</span>
+            <select id="filter-prof" onchange="renderAgenda()" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+              <option value="Todos">Todos os profissionais</option>
+              <option value="Dr. Ricardo Almeida">Dr. Ricardo Almeida</option>
+              <option value="Dra. Camila Ferreira">Dra. Camila Ferreira</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label text-text-secondary">Status</span>
+            <select id="filter-status" onchange="renderAgenda()" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+              <option value="Todos">Todos os status</option>
+              <option value="Livre">Livre</option>
+              <option value="Agendado">Agendado</option>
+              <option value="Confirmado">Confirmado</option>
+              <option value="Em atendimento">Em atendimento</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="agenda-panel-grade" class="flex flex-col gap-gutter-sm"></div>
+        <div id="agenda-panel-fila" class="hidden flex-col gap-gutter-sm"></div>
+        <div id="agenda-panel-painel" class="hidden grid grid-cols-2 gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: CONSULTAS HOJE ==================== -->
+      <section id="sec-consultas-hoje" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-title text-section-title text-text-primary">Consultas Hoje</h1>
+            <p class="font-helper text-helper text-text-secondary">Queixas registradas pela recepção</p>
+          </div>
+          <button type="button" onclick="openNewConsultHojeModal()" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md py-1.5 bg-primary-soft text-on-primary-soft border border-primary/25 hover:bg-status-confirmado-bg rounded-control font-label text-label shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Novo Agendamento</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Consultas hoje</span>
+            <span id="ch-kpi-total" class="font-title text-page-title text-text-primary tabular-nums">6</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Aguardando médico</span>
+            <span id="ch-kpi-waiting" class="font-title text-page-title text-status-confirmado-fg tabular-nums">3</span>
+          </article>
+        </div>
+
+        <div class="relative">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input id="ch-search" type="search" oninput="renderConsultasHoje()" placeholder="Buscar paciente ou queixa..." class="w-full min-h-10 pl-9 pr-gutter-md bg-surface border border-border-control rounded-control text-body text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div id="ch-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: CONSULTAS PRÓXIMOS DIAS ==================== -->
+      <section id="sec-consultas-proximos" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-title text-section-title text-text-primary">Próximos Dias</h1>
+            <p class="font-helper text-helper text-text-secondary">09/12 a 12/12/2026 com triagem prévia</p>
+          </div>
+          <button type="button" onclick="openNewConsultProxModal()" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md py-1.5 bg-primary-soft text-on-primary-soft border border-primary/25 hover:bg-status-confirmado-bg rounded-control font-label text-label shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Novo Agendamento</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" onclick="selectProxDayTab(this, &#39;Todos&#39;)" class="prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-primary-soft text-on-primary-soft text-label font-label">Todos</button>
+          <button type="button" onclick="selectProxDayTab(this, &#39;09/12/2026&#39;)" class="prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-surface border border-border-subtle text-text-secondary text-label font-label tabular-nums">09/12</button>
+          <button type="button" onclick="selectProxDayTab(this, &#39;10/12/2026&#39;)" class="prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-surface border border-border-subtle text-text-secondary text-label font-label tabular-nums">10/12</button>
+          <button type="button" onclick="selectProxDayTab(this, &#39;11/12/2026&#39;)" class="prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-surface border border-border-subtle text-text-secondary text-label font-label tabular-nums">11/12</button>
+          <button type="button" onclick="selectProxDayTab(this, &#39;12/12/2026&#39;)" class="prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-surface border border-border-subtle text-text-secondary text-label font-label tabular-nums">12/12</button>
+        </div>
+
+        <div class="relative">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input id="cp-search" type="search" oninput="renderConsultasProximos()" placeholder="Buscar paciente ou queixa..." class="w-full min-h-10 pl-9 pr-gutter-md bg-surface border border-border-control rounded-control text-body text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div id="cp-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: PACIENTES ==================== -->
+      <section id="sec-pacientes" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-title text-section-title text-text-primary">Pacientes</h1>
+            <p class="font-helper text-helper text-text-secondary">Busca unificada entre as 4 unidades</p>
+          </div>
+          <button type="button" onclick="openModal(&#39;modal-patient&#39;)" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md py-1.5 bg-primary-soft text-on-primary-soft border border-primary/25 hover:bg-status-confirmado-bg rounded-control font-label text-label shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span>Novo Paciente</span>
+          </button>
+        </div>
+
+        <div class="relative">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input id="pat-search" type="search" oninput="renderPatients()" placeholder="Nome, CPF ou telefone..." class="w-full min-h-10 pl-9 pr-gutter-md bg-surface border border-border-control rounded-control text-body text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div id="pat-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: PROFISSIONAIS (ADMIN) ==================== -->
+      <section id="sec-profissionais" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div>
+          <h1 class="font-title text-section-title text-text-primary">Profissionais</h1>
+          <p class="font-helper text-helper text-text-secondary">Corpo clínico e disponibilidade por unidade</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-medium">Dr. Ricardo Almeida</span>
+              <span class="px-2 py-0.5 rounded-pill bg-status-confirmado-bg text-status-confirmado-fg text-badge font-badge">Ativo</span>
+            </div>
+            <span class="font-helper text-helper text-text-secondary">Clínica Médica · CRM 142890-SP · Centro / Norte</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-medium">Dra. Camila Ferreira</span>
+              <span class="px-2 py-0.5 rounded-pill bg-status-confirmado-bg text-status-confirmado-fg text-badge font-badge">Ativo</span>
+            </div>
+            <span class="font-helper text-helper text-text-secondary">Pediatria · CRM 168421-SP · Norte / Sul</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-medium">Dr. Paulo Henrique</span>
+              <span class="px-2 py-0.5 rounded-pill bg-status-confirmado-bg text-status-confirmado-fg text-badge font-badge">Ativo</span>
+            </div>
+            <span class="font-helper text-helper text-text-secondary">Cardiologia · CRM 119304-SP · Centro / Leste</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION: UNIDADES (ADMIN) ==================== -->
+      <section id="sec-unidades" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div>
+          <h1 class="font-title text-section-title text-text-primary">Unidades</h1>
+          <p class="font-helper text-helper text-text-secondary">Monitoramento de conexão das 4 clínicas</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex items-center justify-between">
+            <div><div class="font-body text-body-medium">U1 · Unidade Centro</div><div class="font-helper text-helper text-text-muted">42 atendimentos hoje</div></div>
+            <span class="px-2 py-0.5 rounded-pill bg-net-online-bg text-net-online-fg text-badge font-badge">Online</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex items-center justify-between">
+            <div><div class="font-body text-body-medium">U2 · Unidade Norte</div><div class="font-helper text-helper text-text-muted">28 atendimentos hoje</div></div>
+            <span class="px-2 py-0.5 rounded-pill bg-net-instavel-bg text-net-instavel-fg text-badge font-badge">Instável</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex items-center justify-between">
+            <div><div class="font-body text-body-medium">U3 · Unidade Sul</div><div class="font-helper text-helper text-text-muted">31 atendimentos hoje</div></div>
+            <span class="px-2 py-0.5 rounded-pill bg-net-online-bg text-net-online-fg text-badge font-badge">Online</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex items-center justify-between">
+            <div><div class="font-body text-body-medium">U4 · Unidade Leste</div><div class="font-helper text-helper text-text-muted">24 atendimentos hoje</div></div>
+            <span class="px-2 py-0.5 rounded-pill bg-net-instavel-bg text-net-instavel-fg text-badge font-badge">Instável</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION: USUÁRIOS E PERFIS (ADMIN) ==================== -->
+      <section id="sec-usuarios" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-title text-section-title text-text-primary">Usuários e Perfis</h1>
+            <p class="font-helper text-helper text-text-secondary">Contas de acesso da clínica</p>
+          </div>
+          <button type="button" onclick="openUserModal()" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md py-1.5 bg-primary-soft text-on-primary-soft border border-primary/25 hover:bg-status-confirmado-bg rounded-control font-label text-label shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span>Novo Usuário</span>
+          </button>
+        </div>
+        <div id="users-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: AUDITORIA (ADMIN) ==================== -->
+      <section id="sec-auditoria" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div>
+          <h1 class="font-title text-section-title text-text-primary">Auditoria</h1>
+          <p class="font-helper text-helper text-text-secondary">Trilha de alterações operacionais</p>
+        </div>
+        <div id="audit-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ==================== SECTION: INDICADORES (ADMIN) ==================== -->
+      <section id="sec-indicadores" class="app-section hidden flex-col gap-gutter-md anim-fade">
+        <div>
+          <h1 class="font-title text-section-title text-text-primary">Indicadores</h1>
+          <p class="font-helper text-helper text-text-secondary">Consolidado operacional das 4 unidades</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Atendimentos</span>
+            <span class="font-title text-page-title text-text-primary tabular-nums">1.842</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Taxa de faltas</span>
+            <span class="font-title text-page-title text-status-faltou-fg tabular-nums">8,4%</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Tempo médio</span>
+            <span class="font-title text-page-title text-text-primary tabular-nums">22 min</span>
+          </article>
+          <article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+            <span class="font-helper text-helper text-text-secondary">Ocupação</span>
+            <span class="font-title text-page-title text-primary tabular-nums">86,5%</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile Feedback Toast -->
+      <div id="feedback-banner" role="status" aria-live="polite" class="flex items-center gap-gutter-xs p-gutter-md rounded-card bg-surface border border-border-subtle text-text-secondary">
+        <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">info</span>
+        <span id="feedback-banner-text" class="font-helper text-helper">Aplicação mobile pronta. Use a barra inferior ou o menu lateral.</span>
+      </div>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav aria-label="Navegação inferior" class="fixed bottom-0 inset-x-0 z-30 h-[64px] bg-surface border-t border-border-subtle grid grid-cols-5">
+      <button type="button" data-nav="agenda" onclick="navigateTo(&#39;agenda&#39;)" class="nav-item flex flex-col items-center justify-center gap-0.5 text-primary font-label text-[11px] min-h-[44px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span>Agenda</span>
+      </button>
+      <button type="button" data-nav="consultas-hoje" onclick="navigateTo(&#39;consultas-hoje&#39;)" class="nav-item flex flex-col items-center justify-center gap-0.5 text-text-secondary font-label text-[11px] min-h-[44px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+        <span>Hoje</span>
+      </button>
+      <button type="button" data-nav="consultas-proximos" onclick="navigateTo(&#39;consultas-proximos&#39;)" class="nav-item flex flex-col items-center justify-center gap-0.5 text-text-secondary font-label text-[11px] min-h-[44px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">date_range</span>
+        <span>Próximos</span>
+      </button>
+      <button type="button" data-nav="pacientes" onclick="navigateTo(&#39;pacientes&#39;)" class="nav-item flex flex-col items-center justify-center gap-0.5 text-text-secondary font-label text-[11px] min-h-[44px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span>Pacientes</span>
+      </button>
+      <button type="button" onclick="toggleMobileDrawer(true)" class="flex flex-col items-center justify-center gap-0.5 text-text-secondary font-label text-[11px] min-h-[44px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MOBILE SLIDE-OVER DRAWER ==================== -->
+  <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex anim-backdrop" onclick="if(event.target===this)toggleMobileDrawer(false)">
+    <aside class="w-[280px] max-w-[85vw] h-full bg-surface border-r border-border-subtle p-gutter-lg flex flex-col justify-between overflow-y-auto anim-drawer">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-border-subtle">
+          <span class="font-title text-card-title text-text-primary">Menu Operacional</span>
+          <button type="button" onclick="toggleMobileDrawer(false)" aria-label="Fechar menu" class="p-1.5 rounded-control text-text-secondary hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Greeting + @user + live clock + date -->
+        <div class="p-gutter-md rounded-card bg-surface-subtle border border-border-subtle flex flex-col gap-0.5 font-body">
+          <span id="sidebar-greeting" class="font-body text-body-medium text-text-primary">Bom dia, Gabriel Vinícius</span>
+          <span id="sidebar-username" class="font-body text-label text-primary">@admin</span>
+          <span id="sidebar-clock" class="mt-1 font-body text-label text-text-secondary tabular-nums">11:30:00</span>
+          <span id="sidebar-date" class="font-body text-helper text-text-muted tabular-nums">11/12/2026</span>
+        </div>
+
+        <!-- Green Novo Agendamento Shortcut -->
+        <button type="button" onclick="toggleMobileDrawer(false); openBookingModal()" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md bg-primary text-on-primary hover:bg-primary-hover rounded-control font-body text-body-medium">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Novo Agendamento</span>
+        </button>
+
+        <!-- Role Switcher (Admin only) -->
+        <label class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="font-label text-label text-text-secondary">Perfil ativo</span>
+          <select id="header-role-select" onchange="setUserRole(this.value)" class="min-h-[40px] px-gutter-sm rounded-control bg-primary-soft text-on-primary-soft border border-primary/25 text-label font-label">
+            <option value="Administrador" selected>Administrador</option>
+            <option value="Atendente">Atendente</option>
+            <option value="Profissional">Profissional</option>
+          </select>
+        </label>
+
+        <nav class="flex flex-col gap-1 pt-gutter-xs">
+          <button type="button" onclick="navigateTo(&#39;agenda&#39;); toggleMobileDrawer(false)" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Agenda</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;pacientes&#39;); toggleMobileDrawer(false)" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">group</span><span>Pacientes</span>
+          </button>
+          <div class="my-1 border-t border-border-subtle"></div>
+          <span class="px-gutter-sm font-label text-helper text-text-muted">Consultas</span>
+          <button type="button" onclick="navigateTo(&#39;consultas-hoje&#39;); toggleMobileDrawer(false)" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">today</span><span>Consultas Hoje</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;consultas-proximos&#39;); toggleMobileDrawer(false)" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">date_range</span><span>Próximos Dias</span>
+          </button>
+
+          <div id="admin-divider" class="my-1 border-t border-border-subtle"></div>
+          <span id="admin-section-label" class="px-gutter-sm font-label text-helper text-text-muted">Administração</span>
+          <button type="button" onclick="navigateTo(&#39;profissionais&#39;); toggleMobileDrawer(false)" class="admin-only flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">stethoscope</span><span>Profissionais</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;unidades&#39;); toggleMobileDrawer(false)" class="admin-only flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">domain</span><span>Unidades</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;usuarios&#39;); toggleMobileDrawer(false)" class="admin-only flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">manage_accounts</span><span>Usuários e Perfis</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;auditoria&#39;); toggleMobileDrawer(false)" class="admin-only flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">history</span><span>Auditoria</span>
+          </button>
+          <button type="button" onclick="navigateTo(&#39;indicadores&#39;); toggleMobileDrawer(false)" class="admin-only flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-control text-text-primary hover:bg-surface-subtle font-body text-body text-left">
+            <span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Indicadores</span>
+          </button>
+        </nav>
+      </div>
+
+      <button type="button" onclick="toggleMobileDrawer(false); logoutToLogin()" class="mt-gutter-lg w-full min-h-[44px] border border-border-control rounded-control font-label text-label text-text-primary hover:bg-surface-subtle flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Sair da conta</span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- ==================== MODALS (MOBILE) ==================== -->
+  <div id="modal-booking" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Novo Agendamento</h2>
+        <button type="button" onclick="closeModal(&#39;modal-booking&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Paciente *</span><input id="booking-patient" type="text" value="Maria Aparecida da Silva" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Horário</span><input id="booking-time" type="text" value="09:30" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body tabular-nums"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Unidade</span>
+            <select id="booking-unit" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+              <option>Unidade Norte</option><option>Unidade Centro</option><option>Unidade Sul</option><option>Unidade Leste</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Profissional</span>
+          <select id="booking-prof" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+            <option>Dr. Ricardo Almeida</option><option>Dra. Camila Ferreira</option><option>Dr. Paulo Henrique</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-booking&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="confirmNewBooking()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Confirmar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-new-consult-hoje" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Novo Agendamento — Hoje</h2>
+        <button type="button" onclick="closeModal(&#39;modal-new-consult-hoje&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Paciente *</span><input id="ch-new-patient" type="text" placeholder="Nome do paciente" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Horário</span><input id="ch-new-time" type="text" value="14:00" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body tabular-nums"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Profissional</span>
+            <select id="ch-new-prof" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+              <option>Dr. Ricardo Almeida</option><option>Dra. Camila Ferreira</option><option>Dr. Paulo Henrique</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Observação da atendente *</span><textarea id="ch-new-obs" rows="3" placeholder="Descreva o problema ou queixa..." class="px-gutter-md py-gutter-sm bg-surface border border-border-control rounded-control text-body focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea></label>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-new-consult-hoje&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="saveNewConsultHoje()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-new-consult-prox" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Novo Agendamento — Próximos</h2>
+        <button type="button" onclick="closeModal(&#39;modal-new-consult-prox&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Paciente *</span><input id="cp-new-patient" type="text" placeholder="Nome do paciente" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Data</span>
+            <select id="cp-new-date" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body tabular-nums">
+              <option value="09/12/2026">09/12/2026</option><option value="10/12/2026">10/12/2026</option><option value="11/12/2026">11/12/2026</option><option value="12/12/2026">12/12/2026</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Horário</span><input id="cp-new-time" type="text" value="10:00" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body tabular-nums"></label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Observação da atendente *</span><textarea id="cp-new-obs" rows="3" placeholder="Descreva o problema ou queixa..." class="px-gutter-md py-gutter-sm bg-surface border border-border-control rounded-control text-body focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea></label>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-new-consult-prox&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="saveNewConsultProx()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-edit-consult-obs" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Observação para o Médico</h2>
+        <button type="button" onclick="closeModal(&#39;modal-edit-consult-obs&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <p id="edit-obs-patient-label" class="font-body text-body-medium text-text-primary"></p>
+        <textarea id="edit-obs-textarea" rows="4" class="px-gutter-md py-gutter-sm bg-surface border border-border-control rounded-control text-body focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-edit-consult-obs&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="saveConsultObs()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-patient" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Cadastrar Paciente</h2>
+        <button type="button" onclick="closeModal(&#39;modal-patient&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Nome completo *</span><input id="pat-name" type="text" placeholder="Nome do paciente" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">CPF *</span><input id="pat-cpf" type="text" placeholder="000.000.000-00" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body tabular-nums"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Telefone *</span><input id="pat-phone" type="tel" placeholder="(11) 99999-9999" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body tabular-nums"></label>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-patient&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="savePatient()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-user" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-gutter-md anim-backdrop">
+    <div class="w-full max-w-[360px] bg-surface border border-border-subtle rounded-modal shadow-lg flex flex-col anim-modal">
+      <header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+        <h2 class="font-title text-card-title text-text-primary">Novo Usuário</h2>
+        <button type="button" onclick="closeModal(&#39;modal-user&#39;)" aria-label="Fechar" class="p-1 rounded-control text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Nome *</span><input id="user-name" type="text" placeholder="Nome completo" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Login *</span><input id="user-login" type="text" placeholder="usuario" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Senha *</span><input id="user-password" type="text" placeholder="Senha" class="min-h-10 px-gutter-md bg-surface border border-border-control rounded-control text-body"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label">Perfil</span>
+          <select id="user-role" class="min-h-10 px-gutter-sm bg-surface border border-border-control rounded-control text-body">
+            <option value="Administrador">Administrador</option><option value="Profissional">Profissional</option><option value="Atendente">Atendente</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-border-subtle flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-user&#39;)" class="min-h-[40px] px-gutter-md border border-border-control rounded-control font-label text-label">Cancelar</button>
+        <button type="button" onclick="saveUser()" class="min-h-[40px] px-gutter-md bg-primary text-on-primary rounded-control font-label text-label">Salvar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let state = {
+      role: 'Administrador',
+      loggedInRole: 'Administrador',
+      activeUnit: 'Unidade Norte',
+      activeUserName: 'Gabriel Vinícius',
+      activeUserLogin: 'admin',
+      networkMode: 'instavel',
+      pendingCount: 2,
+      proxSelectedDay: 'Todos',
+      editingConsultTarget: null,
+      users: [
+        { id: 1, name: 'Gabriel Vinícius', login: 'admin', password: 'GV.uniasselvi+', role: 'Administrador', status: 'Ativo', showPass: false },
+        { id: 2, name: 'Dr. Ricardo Almeida', login: 'dr.ricardoalmeida', password: '@Cu1d4nd0+', role: 'Profissional', status: 'Ativo', showPass: false },
+        { id: 3, name: 'Mariana Souza', login: 'maryatend', password: 'atend+mM', role: 'Atendente', status: 'Ativo', showPass: false }
+      ],
+      appointments: [
+        { id: 1, time: '08:00', patient: 'Ana Paula Costa', phone: '(11) 98111-2233', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Concluído', pending: false },
+        { id: 2, time: '08:30', patient: 'João Carlos Mendes', phone: '(11) 99112-4455', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Em atendimento', pending: false },
+        { id: 3, time: '09:00', patient: 'Fernanda Oliveira Lima', phone: '(11) 97450-1199', prof: 'Dra. Camila Ferreira', spec: 'Pediatria', unit: 'Unidade Norte', status: 'Agendado', pending: true },
+        { id: 4, time: '09:30', patient: '', phone: '', prof: 'Dra. Camila Ferreira', spec: 'Pediatria', unit: 'Unidade Norte', status: 'Livre', pending: false },
+        { id: 5, time: '10:30', patient: 'Roberto Silva Santos', phone: '(11) 97733-1100', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Confirmado', pending: false }
+      ],
+      consultasHoje: [
+        { id: 101, time: '08:00', patient: 'Ana Paula Costa', phone: '(11) 98111-2233', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Concluído', observation: 'Dor de cabeça persistente há 3 dias e pressão um pouco elevada.' },
+        { id: 102, time: '08:30', patient: 'João Carlos Mendes', phone: '(11) 99112-4455', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Em atendimento', observation: 'Tosse seca noturna há 1 semana e falta de ar leve ao subir escadas.' },
+        { id: 103, time: '09:00', patient: 'Fernanda Oliveira Lima', phone: '(11) 97450-1199', prof: 'Dra. Camila Ferreira', spec: 'Pediatria', unit: 'Unidade Norte', status: 'Confirmado', observation: 'Febre baixa (37,8 °C) desde ontem e dor de garganta ao engolir.' },
+        { id: 104, time: '09:30', patient: 'Roberto Silva Santos', phone: '(11) 97733-1100', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Confirmado', observation: 'Dor lombar forte após esforço físico no trabalho.' },
+        { id: 105, time: '10:30', patient: 'Luciana Ferreira Dias', phone: '(11) 96220-8812', prof: 'Dr. Paulo Henrique', spec: 'Cardiologia', unit: 'Unidade Centro', status: 'Agendado', observation: 'Palpitações ocasionais e tontura ao levantar rápido nos últimos 5 dias.' }
+      ],
+      consultasProximos: [
+        { id: 201, date: '09/12/2026', dayLabel: 'Amanhã · Qua', time: '08:30', patient: 'Beatriz Almeida Prado', phone: '(11) 98412-3301', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Confirmado', observation: 'Azia frequente após refeições e desconforto abdominal há 10 dias.' },
+        { id: 202, date: '09/12/2026', dayLabel: 'Amanhã · Qua', time: '09:30', patient: 'Gabriel Henrique Souza', phone: '(11) 99301-4478', prof: 'Dra. Camila Ferreira', spec: 'Pediatria', unit: 'Unidade Centro', status: 'Agendado', observation: 'Manchas avermelhadas na pele do braço e coceira leve; sem febre.' },
+        { id: 203, date: '10/12/2026', dayLabel: 'Quinta-feira', time: '10:00', patient: 'Sônia Maria Barbosa', phone: '(11) 97120-5590', prof: 'Dr. Paulo Henrique', spec: 'Cardiologia', unit: 'Unidade Norte', status: 'Confirmado', observation: 'Acompanhamento de hipertensão; relata inchaço nos tornozelos.' },
+        { id: 204, date: '11/12/2026', dayLabel: 'Sexta-feira', time: '09:00', patient: 'Juliana Ribeiro Castro', phone: '(11) 99540-1123', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Leste', status: 'Confirmado', observation: 'Enxaqueca recorrente com sensibilidade à luz.' },
+        { id: 205, date: '12/12/2026', dayLabel: 'Sábado', time: '08:30', patient: 'Raimundo Nonato Silva', phone: '(11) 97230-9944', prof: 'Dr. Paulo Henrique', spec: 'Cardiologia', unit: 'Unidade Centro', status: 'Confirmado', observation: 'Retorno com eletrocardiograma; queixa de cansaço ao caminhar.' }
+      ],
+      patients: [
+        { id: 1, name: 'Maria Aparecida da Silva', cpf: '***.456.789-**', phone: '(11) 98234-5678', unit: 'Unidade Centro' },
+        { id: 2, name: 'João Carlos Mendes', cpf: '***.123.890-**', phone: '(11) 99112-4455', unit: 'Unidade Norte' },
+        { id: 3, name: 'Fernanda Oliveira Lima', cpf: '***.771.204-**', phone: '(11) 97450-1199', unit: 'Unidade Sul' }
+      ],
+      auditLogs: [
+        { date: '08/12/2026 09:14', user: 'Mariana Souza · Atendente', unit: 'Unidade Norte', action: 'Reagendamento de atendimento' },
+        { date: '08/12/2026 08:42', user: 'Gabriel Vinícius · Administrador', unit: 'Unidade Norte', action: 'Bloqueio de agenda criado' }
+      ]
+    };
+
+    const BADGE_STYLES = {
+      'Livre': { bg: 'bg-status-livre-bg', fg: 'text-status-livre-fg', border: 'border-status-livre-fg', icon: 'event_available' },
+      'Agendado': { bg: 'bg-status-agendado-bg', fg: 'text-status-agendado-fg', border: 'border-status-agendado-fg', icon: 'schedule' },
+      'Confirmado': { bg: 'bg-status-confirmado-bg', fg: 'text-status-confirmado-fg', border: 'border-status-confirmado-fg', icon: 'check_circle' },
+      'Em atendimento': { bg: 'bg-status-atendimento-bg', fg: 'text-status-atendimento-fg', border: 'border-status-atendimento-fg', icon: 'medical_services' },
+      'Concluído': { bg: 'bg-status-concluido-bg', fg: 'text-status-concluido-fg', border: 'border-status-concluido-fg', icon: 'task_alt' },
+      'Cancelado': { bg: 'bg-status-cancelado-bg', fg: 'text-status-cancelado-fg', border: 'border-status-cancelado-fg', icon: 'cancel' },
+      'Faltou': { bg: 'bg-status-faltou-bg', fg: 'text-status-faltou-fg', border: 'border-status-faltou-fg', icon: 'person_off' },
+      'Pendente de envio': { bg: 'bg-net-offline-bg', fg: 'text-net-offline-fg', border: 'border-net-offline-fg', icon: 'schedule_send' }
+    };
+
+    function renderBadge(status, pending) {
+      const key = pending ? 'Pendente de envio' : status;
+      const st = BADGE_STYLES[key] || BADGE_STYLES['Agendado'];
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-pill ${st.bg} ${st.fg} border ${st.border} text-badge font-badge"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">${st.icon}</span><span>${key}</span></span>`;
+    }
+
+    function toggleMobileDrawer(open) {
+      const el = document.getElementById('mobile-drawer');
+      if (open) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function navigateTo(section) {
+      document.querySelectorAll('.app-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); });
+      const target = document.getElementById('sec-' + section);
+      if (target) { target.classList.remove('hidden'); target.classList.add('flex'); }
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === section) {
+          btn.classList.add('text-primary'); btn.classList.remove('text-text-secondary');
+        } else {
+          btn.classList.remove('text-primary'); btn.classList.add('text-text-secondary');
+        }
+      });
+    }
+
+    function fillLoginByRole(role) {
+      const u = state.users.find(x => x.role === role);
+      if (!u) return;
+      document.getElementById('login-user').value = u.login;
+      document.getElementById('login-password').value = u.password;
+      document.getElementById('login-error-alert').classList.add('hidden');
+    }
+
+    function toggleLoginPassword() {
+      const inp = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-password-btn');
+      if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Ocultar'; }
+      else { inp.type = 'password'; btn.textContent = 'Mostrar'; }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const loginInput = document.getElementById('login-user').value.trim().toLowerCase();
+      const passInput = document.getElementById('login-password').value;
+      const unit = document.getElementById('login-unit').value;
+      const account = state.users.find(u => u.login.toLowerCase() === loginInput && u.password === passInput);
+      if (!account) {
+        document.getElementById('login-error-alert').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('login-error-alert').classList.add('hidden');
+      state.loggedInRole = account.role;
+      const loginEl = document.getElementById('view-login');
+      const appEl = document.getElementById('view-app');
+      loginEl.classList.add('hidden'); loginEl.style.display = 'none';
+      appEl.classList.remove('hidden'); appEl.style.display = 'flex';
+      document.getElementById('header-role-select').value = account.role;
+      document.getElementById('header-unit-select').value = unit;
+      setUserRole(account.role, account.name);
+      setActiveUnit(unit);
+      navigateTo('agenda');
+    }
+
+    function logoutToLogin() {
+      const appEl = document.getElementById('view-app');
+      const loginEl = document.getElementById('view-login');
+      appEl.classList.add('hidden'); appEl.style.display = 'none';
+      loginEl.classList.remove('hidden'); loginEl.style.display = 'flex';
+    }
+
+    function syncRoleSwitcherAccess() {
+      const roleSel = document.getElementById('header-role-select');
+      const canSwitch = state.loggedInRole === 'Administrador';
+      roleSel.disabled = !canSwitch;
+      roleSel.classList.toggle('opacity-75', !canSwitch);
+      roleSel.classList.toggle('cursor-not-allowed', !canSwitch);
+    }
+
+    function setUserRole(role, customName) {
+      if (state.loggedInRole !== 'Administrador' && role !== state.loggedInRole) {
+        document.getElementById('header-role-select').value = state.loggedInRole;
+        showToast('Apenas o administrador pode alternar entre perfis.');
+        return;
+      }
+      state.role = role;
+      const isAdmin = role === 'Administrador';
+      document.querySelectorAll('.admin-only, #admin-divider, #admin-section-label').forEach(el => {
+        el.style.display = isAdmin ? '' : 'none';
+      });
+      const matchedUser = state.users.find(u => u.role === role);
+      const displayName = customName || (matchedUser ? matchedUser.name : 'Gabriel Vinícius');
+      const loginHandle = matchedUser ? matchedUser.login : 'admin';
+      state.activeUserName = displayName;
+      state.activeUserLogin = loginHandle;
+      document.getElementById('sidebar-username').textContent = '@' + loginHandle;
+      updateSidebarClock();
+      syncRoleSwitcherAccess();
+      if (!isAdmin) {
+        const activeAdminSec = ['sec-profissionais', 'sec-unidades', 'sec-usuarios', 'sec-auditoria', 'sec-indicadores'].some(id => !document.getElementById(id).classList.contains('hidden'));
+        if (activeAdminSec) navigateTo('agenda');
+      }
+      renderAgenda();
+      renderConsultasHoje();
+      renderConsultasProximos();
+      showToast('Perfil ativo: ' + displayName);
+    }
+
+    function setActiveUnit(unit) {
+      state.activeUnit = unit;
+      state.networkMode = (unit === 'Unidade Norte' || unit === 'Unidade Leste') ? 'instavel' : 'online';
+      updateNetworkUI();
+      renderAgenda();
+      renderConsultasHoje();
+      renderConsultasProximos();
+    }
+
+    function cycleNetworkMode() {
+      const order = ['online', 'instavel', 'offline'];
+      state.networkMode = order[(order.indexOf(state.networkMode) + 1) % order.length];
+      updateNetworkUI();
+    }
+
+    function updateNetworkUI() {
+      const pill = document.getElementById('net-status-pill');
+      const banner = document.getElementById('network-banner');
+      if (state.networkMode === 'online') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-pill bg-net-online-bg text-net-online-fg text-badge font-badge tabular-nums';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[14px]">cloud_done</span><span>Online</span>';
+        banner.classList.add('hidden');
+      } else if (state.networkMode === 'instavel') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-pill bg-net-instavel-bg text-net-instavel-fg text-badge font-badge tabular-nums';
+        pill.innerHTML = `<span class="material-symbols-outlined text-[14px]">sync_problem</span><span>${state.pendingCount} pend.</span>`;
+        banner.classList.remove('hidden');
+      } else {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-pill bg-net-offline-bg text-net-offline-fg text-badge font-badge tabular-nums';
+        pill.innerHTML = `<span class="material-symbols-outlined text-[14px]">cloud_off</span><span>Offline</span>`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function syncPendingItems() {
+      state.appointments.forEach(a => a.pending = false);
+      state.pendingCount = 0;
+      state.networkMode = 'online';
+      updateNetworkUI();
+      renderAgenda();
+      showToast('Alterações sincronizadas com sucesso.');
+    }
+
+    function toggleAgendaFilters() {
+      document.getElementById('mobile-agenda-filters').classList.toggle('hidden');
+    }
+
+    function switchAgendaTab(tab) {
+      ['grade', 'fila', 'painel'].forEach(t => {
+        const panel = document.getElementById('agenda-panel-' + t);
+        const btn = document.getElementById('agenda-tab-' + t);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-primary-soft', 'text-on-primary-soft');
+          btn.classList.remove('text-text-secondary');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-primary-soft', 'text-on-primary-soft');
+          btn.classList.add('text-text-secondary');
+        }
+      });
+    }
+
+    function renderAgenda() {
+      const q = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+      const prof = document.getElementById('filter-prof')?.value || 'Todos';
+      const st = document.getElementById('filter-status')?.value || 'Todos';
+
+      const list = state.appointments.filter(a => {
+        if (state.activeUnit !== 'Todas as unidades' && a.unit !== state.activeUnit) return false;
+        if (prof !== 'Todos' && a.prof !== prof) return false;
+        if (st !== 'Todos' && a.status !== st) return false;
+        if (q && !a.patient.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('agenda-panel-grade').innerHTML = list.map(a => {
+        let actions = '';
+        if (a.status === 'Livre') {
+          actions = `<button type="button" onclick="openBookingModal('${a.time}')" class="w-full min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Agendar neste horário</button>`;
+        } else if (a.status === 'Agendado') {
+          actions = `<button type="button" onclick="transitionStatus(${a.id}, 'Confirmado')" class="flex-1 min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Confirmar</button>
+                     <button type="button" onclick="transitionStatus(${a.id}, 'Cancelado')" class="flex-1 min-h-[40px] border border-status-cancelado-fg text-status-cancelado-fg rounded-control font-label text-label">Cancelar</button>`;
+        } else if (a.status === 'Confirmado') {
+          actions = `<button type="button" onclick="transitionStatus(${a.id}, 'Em atendimento')" class="flex-1 min-h-[40px] bg-secondary text-on-secondary rounded-control font-label text-label">Iniciar</button>
+                     <button type="button" onclick="transitionStatus(${a.id}, 'Faltou')" class="flex-1 min-h-[40px] border border-border-control text-text-primary rounded-control font-label text-label">Faltou</button>`;
+        } else if (a.status === 'Em atendimento') {
+          actions = `<button type="button" onclick="transitionStatus(${a.id}, 'Concluído')" class="w-full min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Concluir</button>`;
+        }
+        return `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-card-title text-text-primary tabular-nums">${a.time}</span>
+            ${renderBadge(a.status, a.pending)}
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-body-medium ${a.status === 'Livre' ? 'text-text-muted italic' : 'text-text-primary'}">${a.patient || 'Horário disponível'}</span>
+            <span class="font-helper text-helper text-text-secondary">${a.prof} · ${a.spec}</span>
+          </div>
+          ${actions ? `<div class="pt-gutter-xs border-t border-border-subtle flex items-center gap-gutter-xs">${actions}</div>` : ''}
+        </article>`;
+      }).join('') || '<div class="p-gutter-lg bg-surface border border-border-subtle rounded-card text-center font-body text-body text-text-secondary">Nenhum horário encontrado.</div>';
+
+      const fila = list.filter(a => a.status !== 'Livre');
+      document.getElementById('agenda-panel-fila').innerHTML = fila.map(a => `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex items-center justify-between gap-2">
+        <div><div class="font-body text-body-medium tabular-nums">${a.time} · ${a.patient}</div><div class="font-helper text-helper text-text-secondary">${a.prof}</div></div>
+        ${renderBadge(a.status, a.pending)}
+      </article>`).join('');
+
+      document.getElementById('agenda-panel-painel').innerHTML = `
+        <article class="bg-surface border border-border-subtle rounded-card p-gutter-md"><div class="font-helper text-helper text-text-secondary">Agendados</div><div class="font-title text-page-title tabular-nums">${list.filter(x => x.status !== 'Livre').length}</div></article>
+        <article class="bg-surface border border-border-subtle rounded-card p-gutter-md"><div class="font-helper text-helper text-text-secondary">Livres</div><div class="font-title text-page-title text-status-livre-fg tabular-nums">${list.filter(x => x.status === 'Livre').length}</div></article>
+      `;
+    }
+
+    function transitionStatus(id, next) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      a.status = next;
+      if (state.networkMode !== 'online') { a.pending = true; state.pendingCount++; updateNetworkUI(); }
+      renderAgenda();
+      showToast(`${a.patient} atualizado para "${next}".`);
+    }
+
+    function openBookingModal(time) {
+      if (time) document.getElementById('booking-time').value = time;
+      openModal('modal-booking');
+    }
+
+    function confirmNewBooking() {
+      const patient = document.getElementById('booking-patient').value.trim();
+      const time = document.getElementById('booking-time').value.trim() || '11:30';
+      const prof = document.getElementById('booking-prof').value;
+      const unit = document.getElementById('booking-unit').value;
+      if (!patient) return;
+      state.appointments.push({ id: Date.now(), time, patient, phone: '(11) 99000-0000', prof, spec: 'Clínica Médica', unit, status: 'Agendado', pending: state.networkMode !== 'online' });
+      closeModal('modal-booking');
+      renderAgenda();
+      showToast(`Agendamento de ${patient} às ${time} salvo.`);
+    }
+
+    function renderConsultasHoje() {
+      const container = document.getElementById('ch-cards');
+      const q = (document.getElementById('ch-search')?.value || '').trim().toLowerCase();
+      const list = state.consultasHoje.filter(c => (!q || c.patient.toLowerCase().includes(q) || c.observation.toLowerCase().includes(q)));
+      document.getElementById('ch-kpi-total').textContent = state.consultasHoje.length;
+      document.getElementById('ch-kpi-waiting').textContent = state.consultasHoje.filter(c => c.status === 'Agendado' || c.status === 'Confirmado').length;
+
+      container.innerHTML = list.map(c => {
+        let btn = '';
+        if (c.status === 'Agendado') btn = `<button type="button" onclick="updateConsultHojeStatus(${c.id}, 'Confirmado')" class="flex-1 min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Confirmar</button>`;
+        else if (c.status === 'Confirmado') btn = `<button type="button" onclick="updateConsultHojeStatus(${c.id}, 'Em atendimento')" class="flex-1 min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Iniciar</button>`;
+        else if (c.status === 'Em atendimento') btn = `<button type="button" onclick="updateConsultHojeStatus(${c.id}, 'Concluído')" class="flex-1 min-h-[40px] bg-secondary text-on-secondary rounded-control font-label text-label">Concluir</button>`;
+        return `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-card-title tabular-nums">${c.time}</span>
+            ${renderBadge(c.status, false)}
+          </div>
+          <div>
+            <div class="font-body text-body-medium text-text-primary">${c.patient}</div>
+            <div class="font-helper text-helper text-text-secondary">${c.prof} · ${c.unit}</div>
+          </div>
+          <div class="p-gutter-sm rounded-control bg-surface-subtle border border-border-subtle font-body text-helper text-text-primary">
+            <strong>Queixa:</strong> ${c.observation}
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            ${btn}
+            <button type="button" onclick="openEditConsultObs('hoje', ${c.id})" class="flex-1 min-h-[40px] border border-border-control rounded-control font-label text-label text-text-primary">Editar obs.</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function updateConsultHojeStatus(id, next) {
+      const c = state.consultasHoje.find(x => x.id === id);
+      if (!c) return;
+      c.status = next;
+      renderConsultasHoje();
+      showToast(`Consulta de ${c.patient} atualizada para "${next}".`);
+    }
+
+    function openNewConsultHojeModal() {
+      document.getElementById('ch-new-patient').value = '';
+      document.getElementById('ch-new-obs').value = '';
+      openModal('modal-new-consult-hoje');
+    }
+
+    function saveNewConsultHoje() {
+      const patient = document.getElementById('ch-new-patient').value.trim();
+      const time = document.getElementById('ch-new-time').value.trim() || '14:00';
+      const prof = document.getElementById('ch-new-prof').value;
+      const obs = document.getElementById('ch-new-obs').value.trim();
+      if (!patient || !obs) return;
+      state.consultasHoje.push({ id: Date.now(), time, patient, phone: '(11) 99000-0000', prof, spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Agendado', observation: obs });
+      closeModal('modal-new-consult-hoje');
+      renderConsultasHoje();
+      showToast(`Consulta de ${patient} adicionada para hoje.`);
+    }
+
+    function selectProxDayTab(btn, day) {
+      state.proxSelectedDay = day;
+      document.querySelectorAll('.prox-day-tab').forEach(el => {
+        el.className = 'prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-surface border border-border-subtle text-text-secondary text-label font-label tabular-nums';
+      });
+      btn.className = 'prox-day-tab shrink-0 px-gutter-md py-1.5 rounded-pill bg-primary-soft text-on-primary-soft text-label font-label tabular-nums';
+      renderConsultasProximos();
+    }
+
+    function renderConsultasProximos() {
+      const container = document.getElementById('cp-cards');
+      const q = (document.getElementById('cp-search')?.value || '').trim().toLowerCase();
+      const list = state.consultasProximos.filter(c => {
+        if (state.proxSelectedDay !== 'Todos' && c.date !== state.proxSelectedDay) return false;
+        if (q && !c.patient.toLowerCase().includes(q) && !c.observation.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      container.innerHTML = list.map(c => {
+        const btn = c.status === 'Agendado'
+          ? `<button type="button" onclick="confirmConsultProx(${c.id})" class="flex-1 min-h-[40px] bg-primary-soft text-on-primary-soft border border-primary/25 rounded-control font-label text-label">Confirmar</button>`
+          : '';
+        return `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-body text-body-medium tabular-nums">${c.date} · ${c.time}</span>
+            ${renderBadge(c.status, false)}
+          </div>
+          <div>
+            <div class="font-body text-body-medium text-text-primary">${c.patient}</div>
+            <div class="font-helper text-helper text-text-secondary">${c.prof} · ${c.unit}</div>
+          </div>
+          <div class="p-gutter-sm rounded-control bg-surface-subtle border border-border-subtle font-body text-helper text-text-primary">
+            <strong>Queixa:</strong> ${c.observation}
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            ${btn}
+            <button type="button" onclick="openEditConsultObs('prox', ${c.id})" class="flex-1 min-h-[40px] border border-border-control rounded-control font-label text-label text-text-primary">Editar obs.</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function confirmConsultProx(id) {
+      const c = state.consultasProximos.find(x => x.id === id);
+      if (!c) return;
+      c.status = 'Confirmado';
+      renderConsultasProximos();
+      showToast(`Presença de ${c.patient} confirmada.`);
+    }
+
+    function openNewConsultProxModal() {
+      document.getElementById('cp-new-patient').value = '';
+      document.getElementById('cp-new-obs').value = '';
+      openModal('modal-new-consult-prox');
+    }
+
+    function saveNewConsultProx() {
+      const patient = document.getElementById('cp-new-patient').value.trim();
+      const date = document.getElementById('cp-new-date').value;
+      const time = document.getElementById('cp-new-time').value.trim() || '10:00';
+      const obs = document.getElementById('cp-new-obs').value.trim();
+      if (!patient || !obs) return;
+      state.consultasProximos.push({ id: Date.now(), date, dayLabel: date, time, patient, phone: '(11) 99000-0000', prof: 'Dr. Ricardo Almeida', spec: 'Clínica Médica', unit: 'Unidade Norte', status: 'Agendado', observation: obs });
+      closeModal('modal-new-consult-prox');
+      renderConsultasProximos();
+      showToast(`Consulta de ${patient} agendada para ${date}.`);
+    }
+
+    function openEditConsultObs(listType, id) {
+      const list = listType === 'hoje' ? state.consultasHoje : state.consultasProximos;
+      const item = list.find(c => c.id === id);
+      if (!item) return;
+      state.editingConsultTarget = { listType, id };
+      document.getElementById('edit-obs-patient-label').textContent = `${item.patient} · ${item.prof}`;
+      document.getElementById('edit-obs-textarea').value = item.observation || '';
+      openModal('modal-edit-consult-obs');
+    }
+
+    function saveConsultObs() {
+      if (!state.editingConsultTarget) return;
+      const { listType, id } = state.editingConsultTarget;
+      const list = listType === 'hoje' ? state.consultasHoje : state.consultasProximos;
+      const item = list.find(c => c.id === id);
+      if (!item) return;
+      item.observation = document.getElementById('edit-obs-textarea').value.trim();
+      closeModal('modal-edit-consult-obs');
+      if (listType === 'hoje') renderConsultasHoje();
+      else renderConsultasProximos();
+      showToast(`Observação de ${item.patient} salva.`);
+    }
+
+    function renderPatients() {
+      const q = (document.getElementById('pat-search')?.value || '').trim().toLowerCase();
+      document.getElementById('pat-cards').innerHTML = state.patients
+        .filter(p => !q || p.name.toLowerCase().includes(q) || p.phone.includes(q))
+        .map(p => `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+          <div class="font-body text-body-medium text-text-primary">${p.name}</div>
+          <div class="font-helper text-helper text-text-secondary tabular-nums">${p.cpf} · ${p.phone} · ${p.unit}</div>
+        </article>`).join('');
+    }
+
+    function savePatient() {
+      const name = document.getElementById('pat-name').value.trim();
+      const phone = document.getElementById('pat-phone').value.trim() || '(11) 99000-0000';
+      if (!name) return;
+      state.patients.unshift({ id: Date.now(), name, cpf: '***.000.000-**', phone, unit: 'Unidade Norte' });
+      closeModal('modal-patient');
+      renderPatients();
+      showToast(`Paciente ${name} cadastrado.`);
+    }
+
+    function renderUsers() {
+      document.getElementById('users-cards').innerHTML = state.users.map(u => `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-1">
+        <div class="flex items-center justify-between"><span class="font-body text-body-medium">${u.name}</span><span class="px-2 py-0.5 rounded-pill bg-status-confirmado-bg text-status-confirmado-fg text-badge font-badge">${u.role}</span></div>
+        <div class="font-helper text-helper text-text-secondary">Login: <span class="font-mono">${u.login}</span></div>
+      </article>`).join('');
+    }
+
+    function saveUser() {
+      const name = document.getElementById('user-name').value.trim();
+      const login = document.getElementById('user-login').value.trim();
+      const password = document.getElementById('user-password').value;
+      const role = document.getElementById('user-role').value;
+      if (!name || !login || !password) return;
+      state.users.push({ id: Date.now(), name, login, password, role, status: 'Ativo', showPass: false });
+      closeModal('modal-user');
+      renderUsers();
+      showToast(`Usuário ${name} salvo.`);
+    }
+
+    function renderAudit() {
+      document.getElementById('audit-cards').innerHTML = state.auditLogs.map(l => `<article class="bg-surface border border-border-subtle rounded-card p-gutter-md flex flex-col gap-0.5">
+        <div class="font-body text-body-medium">${l.action}</div>
+        <div class="font-helper text-helper text-text-secondary tabular-nums">${l.date} · ${l.user} · ${l.unit}</div>
+      </article>`).join('');
+    }
+
+    function updateSidebarClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const prefix = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+      document.getElementById('sidebar-greeting').textContent = `${prefix}, ${state.activeUserName}`;
+      document.getElementById('sidebar-clock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('sidebar-date').textContent = now.toLocaleDateString('pt-BR');
+    }
+
+    function showToast(msg) {
+      document.getElementById('feedback-banner-text').textContent = msg;
+    }
+
+    updateSidebarClock();
+    setInterval(updateSidebarClock, 1000);
+    renderAgenda();
+    renderConsultasHoje();
+    renderConsultasProximos();
+    renderPatients();
+    renderUsers();
+    renderAudit();
+    updateNetworkUI();
+
+    (function enableDragToScroll() {
+      let isDown = false;
+      let moved = false;
+      let startY = 0;
+      let startScrollTop = 0;
+      let scrollTarget = null;
+      let suppressClick = false;
+
+      document.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        const el = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+        const tag = el ? el.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'OPTION') return;
+        isDown = true;
+        moved = false;
+        startY = e.clientY;
+        const drawerAside = el ? el.closest('#mobile-drawer aside') : null;
+        scrollTarget = drawerAside || document.scrollingElement || document.documentElement;
+        startScrollTop = scrollTarget.scrollTop;
+      });
+
+      window.addEventListener('mousemove', function (e) {
+        if (!isDown || !scrollTarget) return;
+        const dy = e.clientY - startY;
+        if (!moved && Math.abs(dy) > 5) {
+          moved = true;
+          document.body.classList.add('dragging-scroll');
+        }
+        if (moved) {
+          scrollTarget.scrollTop = startScrollTop - dy;
+        }
+      });
+
+      function stopDrag() {
+        if (!isDown) return;
+        if (moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 50);
+        }
+        isDown = false;
+        moved = false;
+        scrollTarget = null;
+        document.body.classList.remove('dragging-scroll');
+      }
+
+      window.addEventListener('mouseup', stopDrag);
+      window.addEventListener('blur', stopDrag);
+      document.addEventListener('click', function (e) {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    })();
+  </script>
+
+
+</body></html>
